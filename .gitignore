@@ -1,0 +1,26 @@
+# 环境变量（账号密码、密钥）
+.env
+
+# 运行时数据（SQLite 数据库）
+appdata/
+
+# OCR / 解析中间产物
+data/pages*/
+data/samples/
+data/report*.txt
+data/questions*.json
+*.pdf
+
+# 本机编译的 OCR 工具
+tools/ocr
+tools/render
+tools/rendercrop
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# 系统文件
+.DS_Store

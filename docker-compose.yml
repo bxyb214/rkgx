@@ -1,0 +1,11 @@
+services:
+  quiz:
+    build: ./server
+    container_name: rkgx-quiz
+    restart: unless-stopped
+    ports:
+      - "${APP_PORT:-8090}:8090"
+    env_file:
+      - .env
+    volumes:
+      - ./appdata:/data

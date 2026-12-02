@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#2f6fed">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>高项刷题 · 信息系统项目管理师</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div id="app">
+  <!-- 登录 -->
+  <section id="screen-login" class="screen login-screen">
+    <div class="login-orb orb-a"></div>
+    <div class="login-orb orb-b"></div>
+    <div class="login-content">
+      <div class="brand-mark">高</div>
+      <h1>高项刷题</h1>
+      <p class="login-sub">信息系统项目管理师 · 章节练习与解析</p>
+      <form id="login-form" class="login-card" autocomplete="on">
+        <label class="field">
+          <span>账号</span>
+          <input id="login-username" name="username" type="text" autocomplete="username" placeholder="请输入账号" required>
+        </label>
+        <label class="field">
+          <span>密码</span>
+          <input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="请输入密码" required>
+        </label>
+        <button id="login-btn" class="btn primary block" type="submit">登 录</button>
+        <p id="login-error" class="form-error hidden"></p>
+      </form>
+      <p class="login-foot">账号由管理员在环境变量中配置</p>
+    </div>
+  </section>
+
+  <!-- 主界面 -->
+  <section id="screen-main" class="screen main-screen hidden">
+    <header class="topbar">
+      <div class="topbar-brand">
+        <div class="mini-mark">高</div>
+        <div>
+          <h1>高项刷题</h1>
+          <p>信息系统项目管理师 · 2027</p>
+        </div>
+      </div>
+      <button id="btn-refresh" class="icon-btn" title="刷新" aria-label="刷新">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg>
+      </button>
+    </header>
+
+    <main id="main-content">
+      <section id="tab-chapters" class="tab">
+        <div id="home-stats" class="stats-strip"></div>
+        <div class="section-head">
+          <h2>章节练习</h2>
+          <span id="chapter-total" class="muted"></span>
+        </div>
+        <div id="chapter-list" class="chapter-list"><div class="loading">加载中…</div></div>
+      </section>
+
+      <section id="tab-wrong" class="tab hidden">
+        <div id="wrong-summary"></div>
+        <div id="wrong-list"></div>
+      </section>
+
+      <section id="tab-admin" class="tab hidden">
+        <div class="admin-toolbar">
+          <input id="admin-search" class="input" type="search" placeholder="搜索题干 / 解析 / 来源" autocomplete="off">
+          <select id="admin-chapter" class="input"></select>
+          <button id="admin-add" class="btn primary">新增题目</button>
+        </div>
+        <div id="admin-meta" class="muted admin-meta"></div>
+        <div id="admin-list"></div>
+        <div id="admin-pager" class="pager"></div>
+      </section>
+
+      <section id="tab-profile" class="tab hidden">
+        <div id="profile-card" class="profile-card"></div>
+        <div id="profile-stats" class="stats-grid"></div>
+        <div class="info-card">
+          <div class="info-row"><span>题库总量</span><strong id="info-questions">—</strong></div>
+          <div class="info-row"><span>错题规则</span><strong>答错自动收录，答对自动移出</strong></div>
+          <div class="info-row"><span>数据保存</span><strong>本地 NAS · SQLite</strong></div>
+        </div>
+        <button id="logout-btn" class="btn ghost danger block">退出登录</button>
+        <p class="version">高项刷题 v1.0 · 内部学习使用</p>
+      </section>
+    </main>
+
+    <nav id="bottom-nav" class="bottom-nav" aria-label="主导航">
+      <button class="nav-item active" data-tab="chapters">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5v-13Zm3 0V21M8 7h8M8 11h6"/></svg>
+        <span>章节</span>
+      </button>
+      <button class="nav-item" data-tab="wrong">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1Z"/><path d="M9 8h6M9 12h4"/></svg>
+        <span>错题本</span>
+        <i id="nav-wrong-dot" class="nav-dot hidden"></i>
+      </button>
+      <button class="nav-item" data-tab="admin" id="nav-admin">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h2M10 12h10M4 18h10M18 18h2"/><circle cx="16" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="16" cy="18" r="2"/></svg>
+        <span>管理</span>
+      </button>
+      <button class="nav-item" data-tab="profile">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+        <span>我的</span>
+      </button>
+    </nav>
+  </section>
+
+  <!-- 答题 -->
+  <section id="screen-quiz" class="screen quiz-screen hidden">
+    <header class="quiz-head">
+      <button id="quiz-back" class="icon-btn" aria-label="返回">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+      </button>
+      <div class="quiz-head-mid">
+        <strong id="quiz-title">练习</strong>
+        <span id="quiz-progress-label">0 / 0</span>
+      </div>
+      <button id="quiz-quit" class="text-btn">退出</button>
+    </header>
+    <div class="progress"><div id="quiz-progress-bar" class="progress-bar"></div></div>
+    <main id="quiz-main" class="quiz-main"></main>
+    <footer id="quiz-footer" class="quiz-footer"></footer>
+  </section>
+
+  <!-- 底部动作面板 -->
+  <div id="sheet-backdrop" class="backdrop hidden"></div>
+  <div id="sheet" class="sheet hidden" role="dialog" aria-modal="true">
+    <div class="sheet-handle"></div>
+    <div id="sheet-content"></div>
+  </div>
+
+  <!-- 管理端编辑弹窗 -->
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div id="modal-card" class="modal-card"></div>
+  </div>
+
+  <!-- 图片查看 -->
+  <div id="image-viewer" class="image-viewer hidden">
+    <button id="image-viewer-close" class="icon-btn viewer-close" aria-label="关闭">✕</button>
+    <img id="image-viewer-img" alt="题目配图">
+    <p>双指缩放 / 点击空白关闭</p>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status"></div>
+</div>
+<script src="/static/app.js"></script>
+</body>
+</html>
